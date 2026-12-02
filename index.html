@@ -198,6 +198,7 @@
       font-weight: 700;
       padding: 0.25rem 0.65rem;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     /* Champ de recherche */
@@ -221,6 +222,7 @@
     .members-scroll {
       max-height: 430px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       display: flex;
       flex-direction: column;
       gap: 0.65rem;
@@ -236,13 +238,11 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .member-row:hover {
       background: #f0fdfa;
       border-color: var(--teal-bright);
-      transform: translateY(-1px);
     }
 
     .member-meta strong {
@@ -265,6 +265,7 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .btn-open:hover {
@@ -329,7 +330,6 @@
       padding: 1.75rem;
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
       text-align: center;
-      transition: max-width 0.25s ease;
       max-height: 92vh;
       overflow-y: auto;
     }
@@ -379,7 +379,6 @@
       font-weight: 600;
     }
 
-    /* Tableau de bord du compte déverrouillé */
     .account-box {
       display: none;
       margin-bottom: 1.1rem;
@@ -431,7 +430,6 @@
       font-weight: 600;
     }
 
-    /* Onglets Dépôt / Retrait */
     .action-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -448,7 +446,6 @@
       font-weight: 700;
       font-size: 0.92rem;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .tab-btn.active-deposit {
@@ -463,7 +460,6 @@
       color: #ffffff;
     }
 
-    /* Section Dépôt & Retrait */
     .section-box {
       background: #f8fafc;
       border: 1px solid var(--border);
@@ -503,7 +499,6 @@
       justify-content: center;
       gap: 0.4rem;
       cursor: pointer;
-      transition: all 0.15s ease;
       text-align: center;
     }
 
@@ -511,14 +506,12 @@
     .method-card.active {
       border-color: var(--teal);
       background: #f0fdfa;
-      box-shadow: 0 3px 10px rgba(14, 165, 164, 0.15);
     }
 
     .withdraw-method-card:hover,
     .withdraw-method-card.active {
       border-color: #dc2626;
       background: #fef2f2;
-      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.14);
     }
 
     .method-card span {
@@ -538,7 +531,6 @@
       font-weight: 600;
     }
 
-    /* Formulaire de Retrait */
     .withdraw-form {
       margin-top: 0.85rem;
       padding-top: 0.85rem;
@@ -616,7 +608,6 @@
       color: #166534;
     }
 
-    /* Historique des transactions */
     .tx-list {
       display: flex;
       flex-direction: column;
@@ -722,7 +713,6 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <!-- Logo Profil Canada -->
         <div class="brand-mark" title="Canada">
           <svg viewBox="0 0 512 512" aria-label="Logo Canada">
             <path d="M256 32l-43 81-49-18 18 99-58-24 12 43-56 19 68 58-15 39 95-12-6 131h28l-6-131 95 12-15-39 68-58-56-19 12-43-58 24 18-99-49 18z"/>
@@ -738,7 +728,6 @@
   </header>
 
   <main class="container">
-    <!-- Indicateurs Clés (KPI) -->
     <section class="kpi-grid">
       <div class="kpi-card">
         <span>Total des Comptes du Système</span>
@@ -758,7 +747,6 @@
     </section>
 
     <div class="workspace-grid">
-      <!-- Recherche & Répertoire -->
       <section class="card">
         <div class="card-header">
           <h3>Recherche & Liste des Comptes</h3>
@@ -768,13 +756,12 @@
           type="text"
           id="searchBox"
           class="search-input"
-          placeholder="Entrez le nom du titulaire ou l'ID du compte..."
+          placeholder="Nom, ID (ex: FSC-0001) ou code PIN..."
           autocomplete="off"
         />
         <div class="members-scroll" id="membersContainer"></div>
       </section>
 
-      <!-- Graphique Interactif -->
       <section class="card">
         <div class="card-header">
           <h3>Graphique de Répartition & Évolution</h3>
@@ -790,7 +777,6 @@
     </div>
   </main>
 
-  <!-- Fenêtre Modale de Vérification PIN & Détails du Compte -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal-card" id="modalCard">
       <div class="modal-header-info">
@@ -811,7 +797,6 @@
       </div>
 
       <div class="account-box" id="accountBox">
-        <!-- Bannière Solde & Nombre de Transactions -->
         <div class="balance-banner">
           <div>
             <small>SOLDE DISPONIBLE SUR LE COMPTE</small>
@@ -824,13 +809,11 @@
           </div>
         </div>
 
-        <!-- Boutons Dépôt / Retrait -->
         <div class="action-tabs">
           <button type="button" class="tab-btn active-deposit" id="tabDepositBtn">Dépôt</button>
           <button type="button" class="tab-btn" id="tabWithdrawBtn">Retrait</button>
         </div>
 
-        <!-- Section Dépôt avec Logos -->
         <div class="section-box" id="depositPanel">
           <div class="section-title">
             <span>Dépôt — Méthodes & Cartes Acceptées</span>
@@ -887,7 +870,6 @@
           <div class="method-note" id="methodNote"></div>
         </div>
 
-        <!-- Section Retrait avec Moyens de Retrait & Montant -->
         <div class="section-box" id="withdrawPanel" style="display: none;">
           <div class="section-title">
             <span>Retrait — Choisissez un Moyen de Retrait</span>
@@ -895,7 +877,6 @@
           </div>
 
           <div class="methods-grid" id="withdrawMethods">
-            <!-- MonCash -->
             <div class="method-card withdraw-method-card" data-wmethod="MonCash">
               <svg width="48" height="24" viewBox="0 0 100 40" aria-label="MonCash">
                 <rect width="100" height="40" rx="6" fill="#d91b24"/>
@@ -904,7 +885,6 @@
               <span>MonCash</span>
             </div>
 
-            <!-- NatCash -->
             <div class="method-card withdraw-method-card" data-wmethod="NatCash">
               <svg width="48" height="24" viewBox="0 0 100 40" aria-label="NatCash">
                 <rect width="100" height="40" rx="6" fill="#1e3a8a"/>
@@ -913,7 +893,6 @@
               <span>NatCash</span>
             </div>
 
-            <!-- Wise -->
             <div class="method-card withdraw-method-card" data-wmethod="Wise">
               <svg width="48" height="24" viewBox="0 0 100 40" aria-label="Wise">
                 <rect width="100" height="40" rx="6" fill="#9fe870"/>
@@ -923,7 +902,6 @@
               <span>Wise</span>
             </div>
 
-            <!-- PayPal -->
             <div class="method-card withdraw-method-card" data-wmethod="PayPal">
               <svg width="48" height="24" viewBox="0 0 100 40" aria-label="PayPal">
                 <rect width="100" height="40" rx="6" fill="#003087"/>
@@ -932,7 +910,6 @@
               <span>PayPal</span>
             </div>
 
-            <!-- Carte Visa -->
             <div class="method-card withdraw-method-card" data-wmethod="Carte Visa">
               <svg width="48" height="24" viewBox="0 0 100 40" aria-label="Carte Visa">
                 <rect width="100" height="40" rx="6" fill="#1a1f71"/>
@@ -942,7 +919,6 @@
               <span>Carte Visa</span>
             </div>
 
-            <!-- Carte BUH -->
             <div class="method-card withdraw-method-card" data-wmethod="Carte BUH">
               <svg width="48" height="24" viewBox="0 0 100 40" aria-label="Carte BUH">
                 <rect width="100" height="40" rx="6" fill="#1e293b"/>
@@ -953,7 +929,6 @@
               <span>Carte BUH</span>
             </div>
 
-            <!-- Carte BNC -->
             <div class="method-card withdraw-method-card" data-wmethod="Carte BNC">
               <svg width="48" height="24" viewBox="0 0 100 40" aria-label="Carte BNC">
                 <rect width="100" height="40" rx="6" fill="#004b87"/>
@@ -963,7 +938,6 @@
               <span>Carte BNC</span>
             </div>
 
-            <!-- Carte de Crédit -->
             <div class="method-card withdraw-method-card" data-wmethod="Carte de Crédit">
               <svg width="48" height="24" viewBox="0 0 100 40" aria-label="Carte de crédit">
                 <rect width="100" height="40" rx="6" fill="#0f766e"/>
@@ -999,7 +973,6 @@
           </div>
         </div>
 
-        <!-- Historique des Transactions -->
         <div class="section-box" style="margin-bottom: 0;">
           <div class="section-title">
             <span>Historique des Transactions</span>
@@ -1025,59 +998,15 @@
       pin: "22181741",
       balance: 3713.00,
       transactions: [
-        {
-          type: "depot",
-          title: "Fondation Espoir Montréal — Sponsors Canada",
-          method: "Wise • Réf #CA-88410",
-          date: "28 Nov 2026",
-          amount: 850.00
-        },
-        {
-          type: "depot",
-          title: "Comité Humanitaire Toronto — Sponsors Canada",
-          method: "Carte Visa • Réf #CA-87904",
-          date: "14 Nov 2026",
-          amount: 620.00
-        },
-        {
-          type: "depot",
-          title: "Association Solidarité Québec — Sponsors Canada",
-          method: "Mastercard BUH • Réf #CA-86219",
-          date: "29 Oct 2026",
-          amount: 540.00
-        },
-        {
-          type: "depot",
-          title: "Groupe Parrainage Ottawa — Sponsors Canada",
-          method: "Carte BNC • Réf #CA-84552",
-          date: "11 Oct 2026",
-          amount: 480.00
-        },
-        {
-          type: "depot",
-          title: "Alliance Canada-Haïti Enfance — Sponsors Canada",
-          method: "Wise • Réf #CA-82910",
-          date: "22 Sep 2026",
-          amount: 450.00
-        },
-        {
-          type: "depot",
-          title: "Donateurs Unis Vancouver — Sponsors Canada",
-          method: "Carte de Crédit • Réf #CA-81037",
-          date: "05 Sep 2026",
-          amount: 423.00
-        },
-        {
-          type: "depot",
-          title: "Fonds Initial d'Ouverture — Sponsors Canada",
-          method: "Wise • Réf #CA-79401",
-          date: "18 Août 2026",
-          amount: 350.00
-        }
+        { type: "depot", title: "Fondation Espoir Montréal — Sponsors Canada", method: "Wise • Réf #CA-88410", date: "28 Nov 2026", amount: 850.00 },
+        { type: "depot", title: "Comité Humanitaire Toronto — Sponsors Canada", method: "Carte Visa • Réf #CA-87904", date: "14 Nov 2026", amount: 620.00 },
+        { type: "depot", title: "Association Solidarité Québec — Sponsors Canada", method: "Mastercard BUH • Réf #CA-86219", date: "29 Oct 2026", amount: 540.00 },
+        { type: "depot", title: "Groupe Parrainage Ottawa — Sponsors Canada", method: "Carte BNC • Réf #CA-84552", date: "11 Oct 2026", amount: 480.00 },
+        { type: "depot", title: "Alliance Canada-Haïti Enfance — Sponsors Canada", method: "Wise • Réf #CA-82910", date: "22 Sep 2026", amount: 450.00 },
+        { type: "depot", title: "Donateurs Unis Vancouver — Sponsors Canada", method: "Carte de Crédit • Réf #CA-81037", date: "05 Sep 2026", amount: 423.00 },
+        { type: "depot", title: "Fonds Initial d'Ouverture — Sponsors Canada", method: "Wise • Réf #CA-79401", date: "18 Août 2026", amount: 350.00 }
       ]
     };
-
-    const accounts = [primaryAccount];
 
     const prenoms = [
       "Jean", "Marie", "Pierre", "Sophia", "Marc", "Claire", "David", "Esther",
@@ -1086,8 +1015,7 @@
       "Olivier", "Camille", "Thomas", "Élodie", "Alexandre", "Chloé", "Nicolas", "Amélie",
       "Julien", "Inès", "Mathieu", "Zoé", "Antoine", "Margaux", "Maxime", "Léa",
       "Sébastien", "Manon", "Vincent", "Justine", "Romain", "Océane", "Gabriel", "Audrey",
-      "Benoît", "Pauline", "Cédric", "Sabrina", "Guillaume", "Mélanie", "Fabien", "Anaïs",
-      "Frédéric", "Valérie", "Christophe", "Isabelle", "Laurent", "Sylvie", "Philippe", "Nathanaël"
+      "Benoît", "Pauline", "Cédric", "Sabrina", "Guillaume", "Mélanie", "Fabien", "Anaïs"
     ];
 
     const noms = [
@@ -1096,58 +1024,66 @@
       "Étienne", "Germain", "Dorval", "Siméon", "Noël", "Antoine", "Exantus", "Valentin", "Moïse",
       "Tremblay", "Gagnon", "Roy", "Côté", "Bouchard", "Gauthier", "Morin", "Lavoie",
       "Fortin", "Gagné", "Ouellet", "Pelletier", "Bélanger", "Lévesque", "Bergeron", "Leblanc",
-      "Paquette", "Girard", "Simard", "Boucher", "Caron", "Beaulieu", "Cloutier", "Dubé",
-      "Poirier", "Fournier", "Lapointe", "Mercier", "Thibault", "Renaud", "Moreau", "Fontaine",
-      "Chevalier", "Lambert", "Bonnet", "Dupont", "Rousseau", "Lefèvre", "Marchand", "Garnier"
+      "Paquette", "Girard", "Simard", "Boucher", "Caron", "Beaulieu", "Cloutier", "Dubé"
     ];
 
-    const suffixes = [
-      "", "", "", "Fils", "Aîné", "Jr.", "Centre Espoir", "Fondation Solidaire",
-      "Association Jeunesse", "Coopérative Nord", "Maison d'Accueil", ""
-    ];
+    const suffixes = ["", "", "", "Fils", "Aîné", "Jr.", "Centre Espoir", "Fondation Solidaire", ""];
+    const sponsorOrigins = ["Sponsors Canada — Montréal", "Sponsors Canada — Toronto", "Sponsors Canada — Ottawa", "Sponsors Canada — Québec"];
+    const paymentChannels = ["Wise", "Carte Visa", "Mastercard BUH", "Carte BNC", "Carte de Crédit"];
 
-    const sponsorOrigins = [
-      "Sponsors Canada — Montréal",
-      "Sponsors Canada — Toronto",
-      "Sponsors Canada — Ottawa",
-      "Sponsors Canada — Québec",
-      "Sponsors Canada — Calgary"
-    ];
+    const accounts = [primaryAccount];
+    const customAccounts = { "FSC-0001": primaryAccount };
 
-    const paymentChannels = [
-      "Wise",
-      "Carte Visa",
-      "Mastercard BUH",
-      "Carte BNC",
-      "Carte de Crédit"
-    ];
+    // Génération légère et non-bloquante par petits lots
+    function buildAccountAt(i) {
+      const id = `FSC-${String(i).padStart(5, "0")}`;
+      if (customAccounts[id]) return customAccounts[id];
 
-    for (let i = 2; i <= TOTAL_ACCOUNTS; i++) {
       const p = prenoms[(i * 7 + Math.floor(i / 3)) % prenoms.length];
       const n1 = noms[(i * 13 + Math.floor(i / 5)) % noms.length];
       const n2 = noms[(i * 19 + 3) % noms.length];
       const suf = suffixes[(i * 3) % suffixes.length];
 
       let fullName = `${p} ${n1}`;
-      if (i % 4 === 0 && n1 !== n2) {
-        fullName = `${p} ${n1}-${n2}`;
-      } else if (i % 7 === 0 && suf) {
-        fullName = `${p} ${n1} — ${suf}`;
-      } else if (i % 11 === 0) {
-        fullName = `${p} ${n1} (${1960 + (i % 45)})`;
-      }
+      if (i % 4 === 0 && n1 !== n2) fullName = `${p} ${n1}-${n2}`;
+      else if (i % 7 === 0 && suf) fullName = `${p} ${n1} — ${suf}`;
+      else if (i % 11 === 0) fullName = `${p} ${n1} (${1960 + (i % 45)})`;
 
       const codeNum = 10000000 + ((i * 7333 + i * 17) % 89999999);
       const safePin = String(codeNum) === "22181741" ? "55443322" : String(codeNum);
       const bal = ((i * 149) % 4200) + 150;
 
-      accounts.push({
-        id: `FSC-${String(i).padStart(5, "0")}`,
+      const acc = {
+        id,
         name: fullName,
         pin: safePin,
         balance: bal,
         transactions: null
-      });
+      };
+      customAccounts[id] = acc;
+      return acc;
+    }
+
+    let nextBuildIndex = 2;
+    let isBackgroundBuilding = false;
+
+    function hydrateAccountsInBackground(onDone) {
+      if (isBackgroundBuilding) return;
+      isBackgroundBuilding = true;
+
+      function step() {
+        const end = Math.min(TOTAL_ACCOUNTS, nextBuildIndex + 1200);
+        for (; nextBuildIndex <= end; nextBuildIndex++) {
+          accounts.push(buildAccountAt(nextBuildIndex));
+        }
+        if (nextBuildIndex <= TOTAL_ACCOUNTS) {
+          requestAnimationFrame(step);
+        } else {
+          isBackgroundBuilding = false;
+          if (typeof onDone === "function") onDone();
+        }
+      }
+      requestAnimationFrame(step);
     }
 
     function ensureTransactions(acc, indexSeed) {
@@ -1155,37 +1091,326 @@
       const part1 = Math.round(acc.balance * 0.55);
       const part2 = Math.round(acc.balance * 0.30);
       const part3 = acc.balance - part1 - part2;
-      const sp1 = sponsorOrigins[indexSeed % sponsorOrigins.length];
-      const sp2 = sponsorOrigins[(indexSeed + 2) % sponsorOrigins.length];
-      const ch1 = paymentChannels[indexSeed % paymentChannels.length];
-      const ch2 = paymentChannels[(indexSeed + 1) % paymentChannels.length];
-      const ch3 = paymentChannels[(indexSeed + 3) % paymentChannels.length];
-
       acc.transactions = [
-        {
-          type: "depot",
-          title: `Allocation Mensuelle — ${sp1}`,
-          method: `${ch1} • Réf #CA-${30000 + indexSeed}`,
-          date: "24 Nov 2026",
-          amount: part1
-        },
-        {
-          type: "depot",
-          title: `Soutien Complémentaire — ${sp2}`,
-          method: `${ch2} • Réf #CA-${25000 + indexSeed}`,
-          date: "08 Nov 2026",
-          amount: part2
-        },
-        {
-          type: "depot",
-          title: "Versement Initial — Sponsors Canada",
-          method: `${ch3} • Réf #CA-${19000 + indexSeed}`,
-          date: "15 Oct 2026",
-          amount: part3
-        }
+        { type: "depot", title: `Allocation Mensuelle — ${sponsorOrigins[indexSeed % sponsorOrigins.length]}`, method: `${paymentChannels[indexSeed % paymentChannels.length]} • Réf #CA-${30000 + indexSeed}`, date: "24 Nov 2026", amount: part1 },
+        { type: "depot", title: `Soutien Complémentaire — ${sponsorOrigins[(indexSeed + 2) % sponsorOrigins.length]}`, method: `${paymentChannels[(indexSeed + 1) % paymentChannels.length]} • Réf #CA-${25000 + indexSeed}`, date: "08 Nov 2026", amount: part2 },
+        { type: "depot", title: "Versement Initial — Sponsors Canada", method: `${paymentChannels[(indexSeed + 3) % paymentChannels.length]} • Réf #CA-${19000 + indexSeed}`, date: "15 Oct 2026", amount: part3 }
       ];
       return acc.transactions;
     }
 
     const membersContainer = document.getElementById("membersContainer");
-    
+    const searchBox = document.getElementById("searchBox");
+    const resultCount = document.getElementById("resultCount");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalCard = document.getElementById("modalCard");
+    const targetName = document.getElementById("targetName");
+    const targetId = document.getElementById("targetId");
+    const pinField = document.getElementById("pinField");
+    const errText = document.getElementById("errText");
+    const accountBox = document.getElementById("accountBox");
+    const targetBalance = document.getElementById("targetBalance");
+    const txCountDisplay = document.getElementById("txCountDisplay");
+    const txList = document.getElementById("txList");
+    const authSection = document.getElementById("authSection");
+    const verifyBtn = document.getElementById("verifyBtn");
+    const closeBtn = document.getElementById("closeBtn");
+    const methodNote = document.getElementById("methodNote");
+    const tabDepositBtn = document.getElementById("tabDepositBtn");
+    const tabWithdrawBtn = document.getElementById("tabWithdrawBtn");
+    const depositPanel = document.getElementById("depositPanel");
+    const withdrawPanel = document.getElementById("withdrawPanel");
+    const withdrawDestInput = document.getElementById("withdrawDestInput");
+    const withdrawAmountInput = document.getElementById("withdrawAmountInput");
+    const confirmWithdrawBtn = document.getElementById("confirmWithdrawBtn");
+    const withdrawFeedback = document.getElementById("withdrawFeedback");
+
+    let activeAccount = null;
+    let selectedWithdrawMethod = null;
+    let currentMatches = accounts;
+    let renderedCount = 0;
+    const BATCH_SIZE = 100;
+
+    function formatUSD(val) {
+      return `$${Number(val).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} US`;
+    }
+
+    function appendNextBatch() {
+      const slice = currentMatches.slice(renderedCount, renderedCount + BATCH_SIZE);
+      const fragment = document.createDocumentFragment();
+
+      slice.forEach(acc => {
+        const row = document.createElement("div");
+        row.className = "member-row";
+        row.innerHTML = `
+          <div class="member-meta">
+            <strong>${acc.name}</strong>
+            <span>ID Compte : ${acc.id}</span>
+          </div>
+          <button type="button" class="btn-open">Voir le Compte</button>
+        `;
+        row.addEventListener("click", () => openModal(acc));
+        fragment.appendChild(row);
+      });
+
+      const oldBtn = document.getElementById("loadMoreBtn");
+      if (oldBtn) oldBtn.remove();
+
+      membersContainer.appendChild(fragment);
+      renderedCount += slice.length;
+
+      if (renderedCount < currentMatches.length) {
+        const moreBtn = document.createElement("button");
+        moreBtn.type = "button";
+        moreBtn.id = "loadMoreBtn";
+        moreBtn.className = "btn-load-more";
+        moreBtn.textContent = `Afficher plus de comptes (${renderedCount.toLocaleString("fr-FR")} / ${currentMatches.length.toLocaleString("fr-FR")})`;
+        moreBtn.addEventListener("click", appendNextBatch);
+        membersContainer.appendChild(moreBtn);
+      }
+    }
+
+    let searchTimer = null;
+    function renderList(term = "") {
+      const q = term.trim().toLowerCase();
+      if (!q) {
+        currentMatches = accounts;
+      } else {
+        currentMatches = accounts.filter(acc =>
+          acc.name.toLowerCase().includes(q) ||
+          acc.id.toLowerCase().includes(q) ||
+          acc.pin.includes(q)
+        );
+      }
+
+      resultCount.textContent = `${currentMatches.length.toLocaleString("fr-FR")} compte${currentMatches.length > 1 ? "s" : ""}`;
+      membersContainer.innerHTML = "";
+      renderedCount = 0;
+
+      if (!currentMatches.length) {
+        membersContainer.innerHTML = `<p style="text-align:center; color:#64748b; padding:1.5rem;">Aucun compte ne correspond à « ${term} ».</p>`;
+        return;
+      }
+
+      appendNextBatch();
+    }
+
+    function switchTab(mode) {
+      if (mode === "deposit") {
+        tabDepositBtn.classList.add("active-deposit");
+        tabWithdrawBtn.classList.remove("active-withdraw");
+        depositPanel.style.display = "block";
+        withdrawPanel.style.display = "none";
+      } else {
+        tabWithdrawBtn.classList.add("active-withdraw");
+        tabDepositBtn.classList.remove("active-deposit");
+        withdrawPanel.style.display = "block";
+        depositPanel.style.display = "none";
+      }
+    }
+
+    function renderAccountView(acc) {
+      const seed = parseInt(acc.id.replace(/\D/g, ""), 10) || 1;
+      const txs = ensureTransactions(acc, seed);
+
+      targetBalance.textContent = formatUSD(acc.balance);
+      txCountDisplay.textContent = `${txs.length}`;
+
+      txList.innerHTML = "";
+      txs.forEach(tx => {
+        const isRetrait = tx.type === "retrait";
+        const item = document.createElement("div");
+        item.className = "tx-item";
+        item.innerHTML = `
+          <div class="tx-info">
+            <strong>
+              <span class="tx-tag ${isRetrait ? "retrait" : ""}">${isRetrait ? "RETRAIT" : "CANADA"}</span>
+              ${tx.title}
+            </strong>
+            <small>${tx.method} • ${tx.date}</small>
+          </div>
+          <div class="tx-amount ${isRetrait ? "debit" : ""}">
+            <strong>${isRetrait ? "-" : "+"}${formatUSD(tx.amount)}</strong>
+            <span>${isRetrait ? "Effectué ✓" : "Confirmé ✓"}</span>
+          </div>
+        `;
+        txList.appendChild(item);
+      });
+    }
+
+    function openModal(acc) {
+      activeAccount = acc;
+      selectedWithdrawMethod = null;
+      targetName.textContent = acc.name;
+      targetId.textContent = `ID Compte : ${acc.id}`;
+      pinField.value = "";
+      errText.style.display = "none";
+      accountBox.style.display = "none";
+      methodNote.style.display = "none";
+      withdrawFeedback.className = "withdraw-feedback";
+      withdrawFeedback.style.display = "none";
+      withdrawAmountInput.value = "";
+      withdrawDestInput.value = "";
+      document.querySelectorAll(".method-card").forEach(c => c.classList.remove("active"));
+      switchTab("deposit");
+      modalCard.classList.remove("expanded");
+      authSection.style.display = "block";
+      verifyBtn.style.display = "inline-block";
+      modalBackdrop.classList.add("show");
+      setTimeout(() => pinField.focus(), 100);
+    }
+
+    verifyBtn.addEventListener("click", () => {
+      if (!activeAccount) return;
+      if (pinField.value.trim() === activeAccount.pin) {
+        errText.style.display = "none";
+        authSection.style.display = "none";
+        verifyBtn.style.display = "none";
+        modalCard.classList.add("expanded");
+        renderAccountView(activeAccount);
+        accountBox.style.display = "block";
+      } else {
+        errText.style.display = "block";
+      }
+    });
+
+    pinField.addEventListener("keydown", e => {
+      if (e.key === "Enter") verifyBtn.click();
+    });
+
+    tabDepositBtn.addEventListener("click", () => switchTab("deposit"));
+    tabWithdrawBtn.addEventListener("click", () => switchTab("withdraw"));
+
+    document.querySelectorAll("#depositMethods .method-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll("#depositMethods .method-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        methodNote.textContent = `Canal de dépôt sélectionné : ${card.dataset.method} — Prêt pour réception de fonds.`;
+        methodNote.style.display = "block";
+      });
+    });
+
+    document.querySelectorAll("#withdrawMethods .method-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll("#withdrawMethods .method-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        selectedWithdrawMethod = card.dataset.wmethod;
+        withdrawFeedback.className = "withdraw-feedback";
+        withdrawFeedback.style.display = "none";
+      });
+    });
+
+    confirmWithdrawBtn.addEventListener("click", () => {
+      if (!activeAccount) return;
+      const amount = parseFloat(withdrawAmountInput.value);
+      const dest = withdrawDestInput.value.trim();
+
+      if (!selectedWithdrawMethod) {
+        withdrawFeedback.textContent = "Veuillez choisir un moyen de retrait.";
+        withdrawFeedback.className = "withdraw-feedback error";
+        withdrawFeedback.style.display = "block";
+        return;
+      }
+
+      if (isNaN(amount) || amount <= 0) {
+        withdrawFeedback.textContent = "Veuillez entrer un montant valide supérieur à 0 $ US.";
+        withdrawFeedback.className = "withdraw-feedback error";
+        withdrawFeedback.style.display = "block";
+        return;
+      }
+
+      if (amount > activeAccount.balance) {
+        withdrawFeedback.textContent = `Solde insuffisant. Solde disponible : ${formatUSD(activeAccount.balance)}.`;
+        withdrawFeedback.className = "withdraw-feedback error";
+        withdrawFeedback.style.display = "block";
+        return;
+      }
+
+      const seed = parseInt(activeAccount.id.replace(/\D/g, ""), 10) || 1;
+      const txs = ensureTransactions(activeAccount, seed);
+
+      activeAccount.balance = Number((activeAccount.balance - amount).toFixed(2));
+      txs.unshift({
+        type: "retrait",
+        title: `Retrait vers ${selectedWithdrawMethod}${dest ? ` (${dest})` : ""}`,
+        method: `${selectedWithdrawMethod} • Réf #RT-${Math.floor(10000 + Math.random() * 89999)}`,
+        date: "02 Déc 2026",
+        amount: amount
+      });
+
+      withdrawAmountInput.value = "";
+      withdrawDestInput.value = "";
+      withdrawFeedback.textContent = `Retrait de ${formatUSD(amount)} via ${selectedWithdrawMethod} enregistré avec succès.`;
+      withdrawFeedback.className = "withdraw-feedback success";
+      withdrawFeedback.style.display = "block";
+
+      renderAccountView(activeAccount);
+    });
+
+    closeBtn.addEventListener("click", () => {
+      modalBackdrop.classList.remove("show");
+      modalCard.classList.remove("expanded");
+      activeAccount = null;
+    });
+
+    searchBox.addEventListener("input", e => {
+      clearTimeout(searchTimer);
+      const val = e.target.value;
+      searchTimer = setTimeout(() => renderList(val), 120);
+    });
+
+    // Graphique avec fallback natif si Chart.js ne charge pas
+    function drawFallbackChart(canvas) {
+      const ctx2d = canvas.getContext("2d");
+      const w = canvas.parentElement.clientWidth || 320;
+      const h = 230;
+      canvas.width = w;
+      canvas.height = h;
+      const labels = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin"];
+      const vals = [184, 229, 213, 286, 332, 389];
+      const maxVal = 420;
+      const barW = Math.floor((w - 60) / labels.length) - 10;
+
+      ctx2d.clearRect(0, 0, w, h);
+      ctx2d.font = "12px sans-serif";
+      labels.forEach((lbl, idx) => {
+        const bh = Math.round((vals[idx] / maxVal) * (h - 50));
+        const x = 35 + idx * (barW + 10);
+        const y = h - 28 - bh;
+        ctx2d.fillStyle = "#0ea5a4";
+        ctx2d.fillRect(x, y, barW, bh);
+        ctx2d.fillStyle = "#0f172a";
+        ctx2d.fillText(lbl, x + 2, h - 10);
+      });
+    }
+
+    const chartCanvas = document.getElementById("fundsChart");
+    try {
+      if (window.Chart) {
+        new Chart(chartCanvas.getContext("2d"), {
+          type: "bar",
+          data: {
+            labels: ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin"],
+            datasets: [
+              { label: "Volume des Fonds ($ US)", data: [184000, 229000, 213000, 286000, 332000, 389000], backgroundColor: "#0ea5a4", borderRadius: 8 },
+              { label: "Dépôts Sponsors Canada ($ US)", data: [142000, 178000, 169000, 234000, 279000, 341000], backgroundColor: "#0a192f", borderRadius: 8 }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true } } }
+        });
+      } else {
+        drawFallbackChart(chartCanvas);
+      }
+    } catch (e) {
+      drawFallbackChart(chartCanvas);
+    }
+
+    renderList();
+    hydrateAccountsInBackground(() => {
+      if (!searchBox.value.trim()) {
+        renderList("");
+      }
+    });
+  </script>
+</body>
+</html>
