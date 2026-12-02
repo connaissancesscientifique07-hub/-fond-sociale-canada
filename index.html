@@ -59,8 +59,8 @@
     /* Logo Profil Canada */
     .brand-mark {
       position: relative;
-      width: 54px;
-      height: 54px;
+      width: 56px;
+      height: 56px;
       border-radius: 14px;
       background: #ffffff;
       border: 2px solid var(--canada-red);
@@ -78,7 +78,7 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 11px;
+      width: 12px;
       background: var(--canada-red);
     }
 
@@ -406,7 +406,7 @@
     <div class="header-inner">
       <div class="brand">
         <!-- Logo Profil Canada (Drapeau & Feuille d'Érable) -->
-        <div class="brand-mark" title="Fonds Social Canada">
+        <div class="brand-mark" title="Canada">
           <svg viewBox="0 0 512 512" aria-label="Logo Canada">
             <path d="M256 32l-43 81-49-18 18 99-58-24 12 43-56 19 68 58-15 39 95-12-6 131h28l-6-131 95 12-15-39 68-58-56-19 12-43-58 24 18-99-49 18z"/>
           </svg>
@@ -416,7 +416,7 @@
           <p>Système de Gestion des Fonds & Comptes Bénéficiaires</p>
         </div>
       </div>
-      <div class="status-pill">● Système Actif • 720 Comptes</div>
+      <div class="status-pill">● Système Actif • Canada</div>
     </div>
   </header>
 
@@ -424,9 +424,9 @@
     <!-- Indicateurs Clés (KPI) -->
     <section class="kpi-grid">
       <div class="kpi-card">
-        <span>Total des Comptes du Système</span>
-        <h2 id="totalAccounts">720</h2>
-        <small>Comptes actifs enregistrés</small>
+        <span>Statut du Portail</span>
+        <h2>Vérifié</h2>
+        <small>Plateforme officielle sécurisée</small>
       </div>
       <div class="kpi-card">
         <span>Devise Principale</span>
@@ -445,13 +445,13 @@
       <section class="card">
         <div class="card-header">
           <h3>Recherche & Liste des Comptes</h3>
-          <span class="count-pill" id="resultCount">720 résultats</span>
+          <span class="count-pill">Répertoire Officiel</span>
         </div>
         <input
           type="text"
           id="searchBox"
           class="search-input"
-          placeholder="Entrez le nom du titulaire ou l'ID du compte (ex : Alex Price Peter)..."
+          placeholder="Entrez le nom du titulaire ou l'ID du compte..."
           autocomplete="off"
         />
         <div class="members-scroll" id="membersContainer"></div>
@@ -505,7 +505,6 @@
   </div>
 
   <script>
-    // Base de données des comptes (720 comptes au total avec grande variété de personnes)
     const accounts = [
       {
         id: "FSC-0001",
@@ -520,10 +519,10 @@
       "Samuel", "Nathalie", "Lucas", "Sarah", "Daniel", "Ruth", "Kevin", "Laura",
       "Patrick", "Nadège", "Junior", "Stéphanie", "Emmanuel", "Jessica", "Michel", "Rachel",
       "Olivier", "Camille", "Thomas", "Élodie", "Alexandre", "Chloé", "Nicolas", "Amélie",
-      "Julien", "Inès", "Mathieu", "Zoé", "Antoine", "Margaux", " Maxime", "Léa",
-      " Sébastien", "Manon", "Vincent", "Justine", "Romain", "Océane", "Gabriel", "Audrey",
-      "Benoît", "Pauline", "Cédric", "Sabrina", "Guillaume", " Mélanie", "Fabien", "Anaïs"
-    ].map(s => s.trim());
+      "Julien", "Inès", "Mathieu", "Zoé", "Antoine", "Margaux", "Maxime", "Léa",
+      "Sébastien", "Manon", "Vincent", "Justine", "Romain", "Océane", "Gabriel", "Audrey",
+      "Benoît", "Pauline", "Cédric", "Sabrina", "Guillaume", "Mélanie", "Fabien", "Anaïs"
+    ];
 
     const noms = [
       "Joseph", "Louis", "Charles", "Baptiste", "Pierre", "Paul", "François", "Laurent",
@@ -532,8 +531,8 @@
       "Tremblay", "Gagnon", "Roy", "Côté", "Bouchard", "Gauthier", "Morin", "Lavoie",
       "Fortin", "Gagné", "Ouellet", "Pelletier", "Bélanger", "Lévesque", "Bergeron", "Leblanc",
       "Paquette", "Girard", "Simard", "Boucher", "Caron", "Beaulieu", "Cloutier", "Dubé",
-      "Poirier", "Fournier", "Lapointe", "Mercier", "Thibault", "Renaud", " Pelletier", "Moreau"
-    ].map(s => s.trim());
+      "Poirier", "Fournier", "Lapointe", "Mercier", "Thibault", "Renaud", "Moreau"
+    ];
 
     const suffixes = [
       "", "", "", "Fils", "Aîné", "Jr.", "Centre Espoir", "Fondation Solidaire",
@@ -546,7 +545,6 @@
       const n2 = noms[(i * 19 + 3) % noms.length];
       const suf = suffixes[(i * 3) % suffixes.length];
 
-      // Vary name formats so each of the 700+ accounts feels distinct
       let fullName = `${p} ${n1}`;
       if (i % 4 === 0 && n1 !== n2) {
         fullName = `${p} ${n1}-${n2}`;
@@ -570,7 +568,6 @@
 
     const membersContainer = document.getElementById("membersContainer");
     const searchBox = document.getElementById("searchBox");
-    const resultCount = document.getElementById("resultCount");
     const modalBackdrop = document.getElementById("modalBackdrop");
     const targetName = document.getElementById("targetName");
     const targetId = document.getElementById("targetId");
@@ -590,7 +587,6 @@
         acc.name.toLowerCase().includes(q) || acc.id.toLowerCase().includes(q)
       );
 
-      resultCount.textContent = `${matches.length} résultat${matches.length > 1 ? "s" : ""}`;
       membersContainer.innerHTML = "";
 
       if (!matches.length) {
@@ -598,7 +594,8 @@
         return;
       }
 
-      matches.slice(0, 60).forEach(acc => {
+      const fragment = document.createDocumentFragment();
+      matches.forEach(acc => {
         const row = document.createElement("div");
         row.className = "member-row";
         row.innerHTML = `
@@ -609,8 +606,9 @@
           <button class="btn-open">Voir le Compte</button>
         `;
         row.addEventListener("click", () => openModal(acc));
-        membersContainer.appendChild(row);
+        fragment.appendChild(row);
       });
+      membersContainer.appendChild(fragment);
     }
 
     function openModal(acc) {
@@ -663,7 +661,7 @@
             borderRadius: 8
           },
           {
-            label: "Comptes Actifs (x10)",
+            label: "Indice de Répartition",
             data: [52, 56, 59, 64, 68, 72],
             backgroundColor: "#0a192f",
             borderRadius: 8
