@@ -335,7 +335,7 @@
     }
 
     .modal-card.expanded {
-      max-width: 680px;
+      max-width: 720px;
       text-align: left;
     }
 
@@ -389,13 +389,13 @@
       background: linear-gradient(135deg, #ecfdf5, #d1fae5);
       border: 1px solid #6ee7b7;
       border-radius: 14px;
-      padding: 1.25rem;
+      padding: 1.2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 0.75rem;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1rem;
     }
 
     .balance-banner small {
@@ -407,7 +407,7 @@
 
     .balance-banner h2 {
       color: #047857;
-      font-size: 2rem;
+      font-size: 1.95rem;
       margin: 0.2rem 0;
     }
 
@@ -431,17 +431,49 @@
       font-weight: 600;
     }
 
-    /* Section Dépôt & Moyens de paiement */
+    /* Onglets Dépôt / Retrait */
+    .action-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active-deposit {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+    }
+
+    .tab-btn.active-withdraw {
+      background: #b91c1c;
+      border-color: #b91c1c;
+      color: #ffffff;
+    }
+
+    /* Section Dépôt & Retrait */
     .section-box {
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 1rem;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.1rem;
     }
 
     .section-title {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--navy);
@@ -450,11 +482,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
-    .deposit-methods {
+    .methods-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
       gap: 0.6rem;
     }
 
@@ -462,7 +496,7 @@
       background: #ffffff;
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
-      padding: 0.65rem 0.5rem;
+      padding: 0.65rem 0.45rem;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -480,6 +514,13 @@
       box-shadow: 0 3px 10px rgba(14, 165, 164, 0.15);
     }
 
+    .withdraw-method-card:hover,
+    .withdraw-method-card.active {
+      border-color: #dc2626;
+      background: #fef2f2;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.14);
+    }
+
     .method-card span {
       font-size: 0.74rem;
       font-weight: 700;
@@ -495,6 +536,84 @@
       border-radius: 8px;
       display: none;
       font-weight: 600;
+    }
+
+    /* Formulaire de Retrait */
+    .withdraw-form {
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .withdraw-row {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .amount-input {
+      flex: 1;
+      min-width: 170px;
+      padding: 0.72rem 0.9rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .amount-input:focus {
+      border-color: #dc2626;
+    }
+
+    .dest-input {
+      width: 100%;
+      margin-bottom: 0.6rem;
+      padding: 0.68rem 0.9rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .dest-input:focus {
+      border-color: #dc2626;
+    }
+
+    .btn-withdraw-submit {
+      background: #b91c1c;
+      color: #ffffff;
+      border: none;
+      padding: 0.72rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-withdraw-submit:hover {
+      background: #991b1b;
+    }
+
+    .withdraw-feedback {
+      margin-top: 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .withdraw-feedback.error {
+      display: block;
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .withdraw-feedback.success {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
     }
 
     /* Historique des transactions */
@@ -542,6 +661,11 @@
       margin-right: 0.35rem;
     }
 
+    .tx-tag.retrait {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
     .tx-amount {
       text-align: right;
       flex-shrink: 0;
@@ -553,16 +677,24 @@
       font-size: 0.95rem;
     }
 
+    .tx-amount.debit strong {
+      color: #b91c1c;
+    }
+
     .tx-amount span {
       font-size: 0.72rem;
       color: #059669;
       font-weight: 600;
     }
 
+    .tx-amount.debit span {
+      color: #dc2626;
+    }
+
     .modal-btns {
       display: flex;
       gap: 0.65rem;
-      margin-top: 0.5rem;
+      margin-top: 0.75rem;
     }
 
     .modal-btns button {
@@ -652,7 +784,7 @@
           <canvas id="fundsChart"></canvas>
         </div>
         <div class="security-note">
-          <strong>Protection du Compte :</strong> Chaque titulaire doit saisir son code secret à 8 chiffres afin de consulter son solde, ses options de dépôt et son historique.
+          <strong>Protection du Compte :</strong> Chaque titulaire doit saisir son code secret à 8 chiffres afin de consulter son solde, effectuer un retrait, voir les canaux de dépôt et consulter son historique.
         </div>
       </section>
     </div>
@@ -692,26 +824,30 @@
           </div>
         </div>
 
+        <!-- Boutons Dépôt / Retrait -->
+        <div class="action-tabs">
+          <button type="button" class="tab-btn active-deposit" id="tabDepositBtn">Dépôt</button>
+          <button type="button" class="tab-btn" id="tabWithdrawBtn">Retrait</button>
+        </div>
+
         <!-- Section Dépôt avec Logos -->
-        <div class="section-box">
+        <div class="section-box" id="depositPanel">
           <div class="section-title">
             <span>Dépôt — Méthodes & Cartes Acceptées</span>
             <span style="font-size: 0.72rem; color: var(--teal);">Canaux actifs</span>
           </div>
-          <div class="deposit-methods" id="depositMethods">
-            <!-- Wise -->
+          <div class="methods-grid" id="depositMethods">
             <div class="method-card" data-method="Transfert International Wise (Canada → Bénéficiaire)">
-              <svg width="46" height="24" viewBox="0 0 100 40" aria-label="Wise">
+              <svg width="48" height="24" viewBox="0 0 100 40" aria-label="Wise">
                 <rect width="100" height="40" rx="6" fill="#9fe870"/>
-                <path d="M22 12l8 8-8 8h11l8-8-8-8H22z" fill="#163300"/>
-                <text x="45" y="26" font-family="Arial, sans-serif" font-weight="900" font-size="16" fill="#163300">WISE</text>
+                <path d="M20 12l8 8-8 8h10l8-8-8-8H20z" fill="#163300"/>
+                <text x="43" y="26" font-family="Arial, sans-serif" font-weight="900" font-size="16" fill="#163300">WISE</text>
               </svg>
               <span>Wise</span>
             </div>
 
-            <!-- Carte Visa -->
             <div class="method-card" data-method="Dépôt par Carte Visa Internationale">
-              <svg width="46" height="24" viewBox="0 0 100 40" aria-label="Carte Visa">
+              <svg width="48" height="24" viewBox="0 0 100 40" aria-label="Carte Visa">
                 <rect width="100" height="40" rx="6" fill="#1a1f71"/>
                 <text x="50" y="27" text-anchor="middle" font-family="Arial, sans-serif" font-style="italic" font-weight="900" font-size="20" fill="#ffffff">VISA</text>
                 <rect x="10" y="31" width="80" height="3" fill="#f7b600"/>
@@ -719,20 +855,18 @@
               <span>Carte Visa</span>
             </div>
 
-            <!-- Mastercard BUH -->
-            <div class="method-card" data-method="Dépôt via Mastercard BUH (Banque de l'Union Haïtienne)">
-              <svg width="46" height="24" viewBox="0 0 100 40" aria-label="Mastercard BUH">
+            <div class="method-card" data-method="Dépôt via Mastercard BUH">
+              <svg width="48" height="24" viewBox="0 0 100 40" aria-label="Mastercard BUH">
                 <rect width="100" height="40" rx="6" fill="#1e293b"/>
-                <circle cx="34" cy="20" r="11" fill="#eb001b"/>
-                <circle cx="48" cy="20" r="11" fill="#f79e1b" fill-opacity="0.9"/>
-                <text x="78" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="11" fill="#ffffff">BUH</text>
+                <circle cx="32" cy="20" r="11" fill="#eb001b"/>
+                <circle cx="46" cy="20" r="11" fill="#f79e1b" fill-opacity="0.9"/>
+                <text x="77" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="11" fill="#ffffff">BUH</text>
               </svg>
               <span>Mastercard BUH</span>
             </div>
 
-            <!-- Carte BNC -->
-            <div class="method-card" data-method="Dépôt via Carte BNC (Banque Nationale de Crédit)">
-              <svg width="46" height="24" viewBox="0 0 100 40" aria-label="Carte BNC">
+            <div class="method-card" data-method="Dépôt via Carte BNC">
+              <svg width="48" height="24" viewBox="0 0 100 40" aria-label="Carte BNC">
                 <rect width="100" height="40" rx="6" fill="#004b87"/>
                 <circle cx="24" cy="20" r="9" fill="#d97706"/>
                 <text x="62" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="17" fill="#ffffff">BNC</text>
@@ -740,9 +874,8 @@
               <span>Carte BNC</span>
             </div>
 
-            <!-- Carte de Crédit -->
-            <div class="method-card" data-method="Dépôt par Carte de Crédit Standard">
-              <svg width="46" height="24" viewBox="0 0 100 40" aria-label="Carte de crédit">
+            <div class="method-card" data-method="Dépôt par Carte de Crédit">
+              <svg width="48" height="24" viewBox="0 0 100 40" aria-label="Carte de crédit">
                 <rect width="100" height="40" rx="6" fill="#0f766e"/>
                 <rect x="12" y="10" width="76" height="6" fill="#042f2e"/>
                 <rect x="16" y="22" width="16" height="10" rx="2" fill="#fbbf24"/>
@@ -754,11 +887,123 @@
           <div class="method-note" id="methodNote"></div>
         </div>
 
+        <!-- Section Retrait avec Moyens de Retrait & Montant -->
+        <div class="section-box" id="withdrawPanel" style="display: none;">
+          <div class="section-title">
+            <span>Retrait — Choisissez un Moyen de Retrait</span>
+            <span style="font-size: 0.72rem; color: #b91c1c;">Devise : $ US</span>
+          </div>
+
+          <div class="methods-grid" id="withdrawMethods">
+            <!-- MonCash -->
+            <div class="method-card withdraw-method-card" data-wmethod="MonCash">
+              <svg width="48" height="24" viewBox="0 0 100 40" aria-label="MonCash">
+                <rect width="100" height="40" rx="6" fill="#d91b24"/>
+                <text x="50" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="14" fill="#ffffff">MonCash</text>
+              </svg>
+              <span>MonCash</span>
+            </div>
+
+            <!-- NatCash -->
+            <div class="method-card withdraw-method-card" data-wmethod="NatCash">
+              <svg width="48" height="24" viewBox="0 0 100 40" aria-label="NatCash">
+                <rect width="100" height="40" rx="6" fill="#1e3a8a"/>
+                <text x="50" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="14" fill="#38bdf8">NatCash</text>
+              </svg>
+              <span>NatCash</span>
+            </div>
+
+            <!-- Wise -->
+            <div class="method-card withdraw-method-card" data-wmethod="Wise">
+              <svg width="48" height="24" viewBox="0 0 100 40" aria-label="Wise">
+                <rect width="100" height="40" rx="6" fill="#9fe870"/>
+                <path d="M20 12l8 8-8 8h10l8-8-8-8H20z" fill="#163300"/>
+                <text x="43" y="26" font-family="Arial, sans-serif" font-weight="900" font-size="16" fill="#163300">WISE</text>
+              </svg>
+              <span>Wise</span>
+            </div>
+
+            <!-- PayPal -->
+            <div class="method-card withdraw-method-card" data-wmethod="PayPal">
+              <svg width="48" height="24" viewBox="0 0 100 40" aria-label="PayPal">
+                <rect width="100" height="40" rx="6" fill="#003087"/>
+                <text x="50" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-style="italic" font-weight="900" font-size="16" fill="#00a8e8">PayPal</text>
+              </svg>
+              <span>PayPal</span>
+            </div>
+
+            <!-- Carte Visa -->
+            <div class="method-card withdraw-method-card" data-wmethod="Carte Visa">
+              <svg width="48" height="24" viewBox="0 0 100 40" aria-label="Carte Visa">
+                <rect width="100" height="40" rx="6" fill="#1a1f71"/>
+                <text x="50" y="27" text-anchor="middle" font-family="Arial, sans-serif" font-style="italic" font-weight="900" font-size="20" fill="#ffffff">VISA</text>
+                <rect x="10" y="31" width="80" height="3" fill="#f7b600"/>
+              </svg>
+              <span>Carte Visa</span>
+            </div>
+
+            <!-- Carte BUH -->
+            <div class="method-card withdraw-method-card" data-wmethod="Carte BUH">
+              <svg width="48" height="24" viewBox="0 0 100 40" aria-label="Carte BUH">
+                <rect width="100" height="40" rx="6" fill="#1e293b"/>
+                <circle cx="30" cy="20" r="10" fill="#eb001b"/>
+                <circle cx="43" cy="20" r="10" fill="#f79e1b" fill-opacity="0.9"/>
+                <text x="75" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="11" fill="#ffffff">BUH</text>
+              </svg>
+              <span>Carte BUH</span>
+            </div>
+
+            <!-- Carte BNC -->
+            <div class="method-card withdraw-method-card" data-wmethod="Carte BNC">
+              <svg width="48" height="24" viewBox="0 0 100 40" aria-label="Carte BNC">
+                <rect width="100" height="40" rx="6" fill="#004b87"/>
+                <circle cx="24" cy="20" r="9" fill="#d97706"/>
+                <text x="62" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="17" fill="#ffffff">BNC</text>
+              </svg>
+              <span>Carte BNC</span>
+            </div>
+
+            <!-- Carte de Crédit -->
+            <div class="method-card withdraw-method-card" data-wmethod="Carte de Crédit">
+              <svg width="48" height="24" viewBox="0 0 100 40" aria-label="Carte de crédit">
+                <rect width="100" height="40" rx="6" fill="#0f766e"/>
+                <rect x="12" y="10" width="76" height="6" fill="#042f2e"/>
+                <rect x="16" y="22" width="16" height="10" rx="2" fill="#fbbf24"/>
+                <rect x="40" y="25" width="38" height="4" rx="2" fill="#ccfbf1"/>
+              </svg>
+              <span>Carte de Crédit</span>
+            </div>
+          </div>
+
+          <div class="withdraw-form">
+            <input
+              type="text"
+              id="withdrawDestInput"
+              class="dest-input"
+              placeholder="Numéro de téléphone, email ou numéro de carte de réception..."
+            />
+            <div class="withdraw-row">
+              <input
+                type="number"
+                id="withdrawAmountInput"
+                class="amount-input"
+                placeholder="Montant à retirer ($ US)"
+                min="1"
+                step="0.01"
+              />
+              <button type="button" class="btn-withdraw-submit" id="confirmWithdrawBtn">
+                Valider le Retrait
+              </button>
+            </div>
+            <div class="withdraw-feedback" id="withdrawFeedback"></div>
+          </div>
+        </div>
+
         <!-- Historique des Transactions -->
         <div class="section-box" style="margin-bottom: 0;">
           <div class="section-title">
             <span>Historique des Transactions</span>
-            <span id="txSummaryLabel" style="font-size: 0.72rem; color: var(--muted);">Relevé certifié</span>
+            <span style="font-size: 0.72rem; color: var(--muted);">Relevé certifié</span>
           </div>
           <div class="tx-list" id="txList"></div>
         </div>
@@ -774,7 +1019,6 @@
   <script>
     const TOTAL_ACCOUNTS = 14812;
 
-    // Compte principal avec historique détaillé des sponsors du Canada
     const primaryAccount = {
       id: "FSC-0001",
       name: "Alex Price Peter orphelinat",
@@ -782,42 +1026,49 @@
       balance: 3713.00,
       transactions: [
         {
+          type: "depot",
           title: "Fondation Espoir Montréal — Sponsors Canada",
           method: "Wise • Réf #CA-88410",
           date: "28 Nov 2026",
           amount: 850.00
         },
         {
+          type: "depot",
           title: "Comité Humanitaire Toronto — Sponsors Canada",
           method: "Carte Visa • Réf #CA-87904",
           date: "14 Nov 2026",
           amount: 620.00
         },
         {
+          type: "depot",
           title: "Association Solidarité Québec — Sponsors Canada",
           method: "Mastercard BUH • Réf #CA-86219",
           date: "29 Oct 2026",
           amount: 540.00
         },
         {
+          type: "depot",
           title: "Groupe Parrainage Ottawa — Sponsors Canada",
           method: "Carte BNC • Réf #CA-84552",
           date: "11 Oct 2026",
           amount: 480.00
         },
         {
+          type: "depot",
           title: "Alliance Canada-Haïti Enfance — Sponsors Canada",
           method: "Wise • Réf #CA-82910",
           date: "22 Sep 2026",
           amount: 450.00
         },
         {
+          type: "depot",
           title: "Donateurs Unis Vancouver — Sponsors Canada",
           method: "Carte de Crédit • Réf #CA-81037",
           date: "05 Sep 2026",
           amount: 423.00
         },
         {
+          type: "depot",
           title: "Fonds Initial d'Ouverture — Sponsors Canada",
           method: "Wise • Réf #CA-79401",
           date: "18 Août 2026",
@@ -899,8 +1150,8 @@
       });
     }
 
-    function getAccountTransactions(acc, indexSeed) {
-      if (acc.transactions) return acc.transactions;
+    function ensureTransactions(acc, indexSeed) {
+      if (Array.isArray(acc.transactions)) return acc.transactions;
       const part1 = Math.round(acc.balance * 0.55);
       const part2 = Math.round(acc.balance * 0.30);
       const part3 = acc.balance - part1 - part2;
@@ -910,220 +1161,31 @@
       const ch2 = paymentChannels[(indexSeed + 1) % paymentChannels.length];
       const ch3 = paymentChannels[(indexSeed + 3) % paymentChannels.length];
 
-      return [
+      acc.transactions = [
         {
+          type: "depot",
           title: `Allocation Mensuelle — ${sp1}`,
           method: `${ch1} • Réf #CA-${30000 + indexSeed}`,
           date: "24 Nov 2026",
           amount: part1
         },
         {
+          type: "depot",
           title: `Soutien Complémentaire — ${sp2}`,
           method: `${ch2} • Réf #CA-${25000 + indexSeed}`,
           date: "08 Nov 2026",
           amount: part2
         },
         {
+          type: "depot",
           title: "Versement Initial — Sponsors Canada",
           method: `${ch3} • Réf #CA-${19000 + indexSeed}`,
           date: "15 Oct 2026",
           amount: part3
         }
       ];
+      return acc.transactions;
     }
 
     const membersContainer = document.getElementById("membersContainer");
-    const searchBox = document.getElementById("searchBox");
-    const resultCount = document.getElementById("resultCount");
-    const modalBackdrop = document.getElementById("modalBackdrop");
-    const modalCard = document.getElementById("modalCard");
-    const targetName = document.getElementById("targetName");
-    const targetId = document.getElementById("targetId");
-    const pinField = document.getElementById("pinField");
-    const errText = document.getElementById("errText");
-    const accountBox = document.getElementById("accountBox");
-    const targetBalance = document.getElementById("targetBalance");
-    const txCountDisplay = document.getElementById("txCountDisplay");
-    const txList = document.getElementById("txList");
-    const authSection = document.getElementById("authSection");
-    const verifyBtn = document.getElementById("verifyBtn");
-    const closeBtn = document.getElementById("closeBtn");
-    const methodNote = document.getElementById("methodNote");
-
-    let activeAccount = null;
-    let currentMatches = accounts;
-    let renderedCount = 0;
-    const BATCH_SIZE = 150;
-
-    function appendNextBatch() {
-      const slice = currentMatches.slice(renderedCount, renderedCount + BATCH_SIZE);
-      const fragment = document.createDocumentFragment();
-
-      slice.forEach(acc => {
-        const row = document.createElement("div");
-        row.className = "member-row";
-        row.innerHTML = `
-          <div class="member-meta">
-            <strong>${acc.name}</strong>
-            <span>ID Compte : ${acc.id}</span>
-          </div>
-          <button class="btn-open">Voir le Compte</button>
-        `;
-        row.addEventListener("click", () => openModal(acc));
-        fragment.appendChild(row);
-      });
-
-      const existingMoreBtn = document.getElementById("loadMoreBtn");
-      if (existingMoreBtn) existingMoreBtn.remove();
-
-      membersContainer.appendChild(fragment);
-      renderedCount += slice.length;
-
-      if (renderedCount < currentMatches.length) {
-        const moreBtn = document.createElement("button");
-        moreBtn.id = "loadMoreBtn";
-        moreBtn.className = "btn-load-more";
-        moreBtn.textContent = `Afficher plus de comptes (${renderedCount.toLocaleString("fr-FR")} / ${currentMatches.length.toLocaleString("fr-FR")})`;
-        moreBtn.addEventListener("click", appendNextBatch);
-        membersContainer.appendChild(moreBtn);
-      }
-    }
-
-    function renderList(term = "") {
-      const q = term.trim().toLowerCase();
-      currentMatches = accounts.filter(acc =>
-        acc.name.toLowerCase().includes(q) || acc.id.toLowerCase().includes(q)
-      );
-
-      resultCount.textContent = `${currentMatches.length.toLocaleString("fr-FR")} compte${currentMatches.length > 1 ? "s" : ""}`;
-      membersContainer.innerHTML = "";
-      renderedCount = 0;
-
-      if (!currentMatches.length) {
-        membersContainer.innerHTML = `<p style="text-align:center; color:#64748b; padding:1.5rem;">Aucun compte ne correspond à « ${term} ».</p>`;
-        return;
-      }
-
-      appendNextBatch();
-    }
-
-    function openModal(acc) {
-      activeAccount = acc;
-      targetName.textContent = acc.name;
-      targetId.textContent = `ID Compte : ${acc.id}`;
-      pinField.value = "";
-      errText.style.display = "none";
-      accountBox.style.display = "none";
-      methodNote.style.display = "none";
-      modalCard.classList.remove("expanded");
-      authSection.style.display = "block";
-      verifyBtn.style.display = "inline-block";
-      modalBackdrop.classList.add("show");
-      setTimeout(() => pinField.focus(), 100);
-    }
-
-    verifyBtn.addEventListener("click", () => {
-      if (!activeAccount) return;
-      if (pinField.value.trim() === activeAccount.pin) {
-        errText.style.display = "none";
-        authSection.style.display = "none";
-        verifyBtn.style.display = "none";
-        modalCard.classList.add("expanded");
-
-        targetBalance.textContent = `$${activeAccount.balance.toLocaleString("en-US", {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
-        })} US`;
-
-        const seed = parseInt(activeAccount.id.replace(/\D/g, ""), 10) || 1;
-        const txs = getAccountTransactions(activeAccount, seed);
-        txCountDisplay.textContent = `${txs.length}`;
-
-        txList.innerHTML = "";
-        txs.forEach(tx => {
-          const item = document.createElement("div");
-          item.className = "tx-item";
-          item.innerHTML = `
-            <div class="tx-info">
-              <strong><span class="tx-tag">CANADA</span>${tx.title}</strong>
-              <small>${tx.method} • ${tx.date}</small>
-            </div>
-            <div class="tx-amount">
-              <strong>+$${tx.amount.toLocaleString("en-US", {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-              })} US</strong>
-              <span>Confirmé ✓</span>
-            </div>
-          `;
-          txList.appendChild(item);
-        });
-
-        accountBox.style.display = "block";
-      } else {
-        errText.style.display = "block";
-      }
-    });
-
-    pinField.addEventListener("keydown", e => {
-      if (e.key === "Enter") verifyBtn.click();
-    });
-
-    document.querySelectorAll(".method-card").forEach(card => {
-      card.addEventListener("click", () => {
-        document.querySelectorAll(".method-card").forEach(c => c.classList.remove("active"));
-        card.classList.add("active");
-        methodNote.textContent = `Canal sélectionné : ${card.dataset.method} — Prêt pour réception de fonds.`;
-        methodNote.style.display = "block";
-      });
-    });
-
-    closeBtn.addEventListener("click", () => {
-      modalBackdrop.classList.remove("show");
-      modalCard.classList.remove("expanded");
-      activeAccount = null;
-    });
-
-    searchBox.addEventListener("input", e => renderList(e.target.value));
-
-    // Graphique Chart.js
-    const ctx = document.getElementById("fundsChart").getContext("2d");
-    new Chart(ctx, {
-      type: "bar",
-      data: {
-        labels: ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin"],
-        datasets: [
-          {
-            label: "Volume des Fonds ($ US)",
-            data: [184000, 229000, 213000, 286000, 332000, 389000],
-            backgroundColor: "#0ea5a4",
-            borderRadius: 8
-          },
-          {
-            label: "Dépôts Sponsors Canada ($ US)",
-            data: [142000, 178000, 169000, 234000, 279000, 341000],
-            backgroundColor: "#0a192f",
-            borderRadius: 8
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: {
-            position: "bottom"
-          }
-        },
-        scales: {
-          y: {
-            beginAtZero: true
-          }
-        }
-      }
-    });
-
-    renderList();
-  </script>
-</body>
-</html>
+    
