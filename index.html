@@ -82,13 +82,8 @@
       background: var(--canada-red);
     }
 
-    .brand-mark::before {
-      left: 0;
-    }
-
-    .brand-mark::after {
-      right: 0;
-    }
+    .brand-mark::before { left: 0; }
+    .brand-mark::after { right: 0; }
 
     .brand-mark svg {
       width: 26px;
@@ -224,7 +219,7 @@
 
     /* Liste des membres */
     .members-scroll {
-      max-height: 410px;
+      max-height: 430px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -276,6 +271,23 @@
       background: var(--teal);
     }
 
+    .btn-load-more {
+      margin-top: 0.5rem;
+      width: 100%;
+      padding: 0.7rem;
+      background: #f1f5f9;
+      color: var(--navy);
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-load-more:hover {
+      background: #e2e8f0;
+    }
+
     /* Conteneur Graphique */
     .chart-wrap {
       position: relative;
@@ -293,15 +305,16 @@
       color: var(--muted);
     }
 
-    /* Fenêtre Modale PIN */
+    /* Fenêtre Modale PIN & Espace Compte */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(10, 25, 47, 0.7);
+      background: rgba(10, 25, 47, 0.75);
       display: none;
       place-items: center;
       padding: 1rem;
       z-index: 200;
+      overflow-y: auto;
     }
 
     .modal-backdrop.show {
@@ -311,23 +324,35 @@
     .modal-card {
       background: #ffffff;
       width: 100%;
-      max-width: 410px;
-      border-radius: 16px;
+      max-width: 440px;
+      border-radius: 18px;
       padding: 1.75rem;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
       text-align: center;
+      transition: max-width 0.25s ease;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-card.expanded {
+      max-width: 680px;
+      text-align: left;
+    }
+
+    .modal-header-info {
+      text-align: center;
+      margin-bottom: 1rem;
     }
 
     .modal-card h4 {
       color: var(--navy);
-      font-size: 1.2rem;
-      margin-bottom: 0.3rem;
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
     }
 
-    .modal-card p {
+    .modal-card p.sub-id {
       color: var(--muted);
       font-size: 0.86rem;
-      margin-bottom: 1.2rem;
     }
 
     .code-field {
@@ -354,30 +379,190 @@
       font-weight: 600;
     }
 
+    /* Tableau de bord du compte déverrouillé */
     .account-box {
       display: none;
-      background: #ecfdf5;
-      border: 1px solid #6ee7b7;
-      border-radius: 12px;
-      padding: 1.25rem;
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
     }
 
-    .account-box small {
+    .balance-banner {
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border: 1px solid #6ee7b7;
+      border-radius: 14px;
+      padding: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .balance-banner small {
       color: #065f46;
       font-weight: 700;
       letter-spacing: 0.4px;
+      display: block;
     }
 
-    .account-box h2 {
+    .balance-banner h2 {
       color: #047857;
       font-size: 2rem;
-      margin: 0.3rem 0;
+      margin: 0.2rem 0;
+    }
+
+    .tx-badge {
+      background: #ffffff;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      padding: 0.55rem 0.9rem;
+      border-radius: 10px;
+      text-align: right;
+    }
+
+    .tx-badge strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--navy);
+    }
+
+    .tx-badge span {
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    /* Section Dépôt & Moyens de paiement */
+    .section-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .section-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--navy);
+      letter-spacing: 0.4px;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .deposit-methods {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .method-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.65rem 0.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .method-card:hover,
+    .method-card.active {
+      border-color: var(--teal);
+      background: #f0fdfa;
+      box-shadow: 0 3px 10px rgba(14, 165, 164, 0.15);
+    }
+
+    .method-card span {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .method-note {
+      margin-top: 0.65rem;
+      font-size: 0.78rem;
+      color: #0f766e;
+      background: #ccfbf1;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      display: none;
+      font-weight: 600;
+    }
+
+    /* Historique des transactions */
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      max-height: 230px;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
+
+    .tx-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .tx-info strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--navy);
+    }
+
+    .tx-info small {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .tx-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      background: #fee2e2;
+      color: #b91c1c;
+      margin-right: 0.35rem;
+    }
+
+    .tx-amount {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .tx-amount strong {
+      display: block;
+      color: #047857;
+      font-size: 0.95rem;
+    }
+
+    .tx-amount span {
+      font-size: 0.72rem;
+      color: #059669;
+      font-weight: 600;
     }
 
     .modal-btns {
       display: flex;
       gap: 0.65rem;
+      margin-top: 0.5rem;
     }
 
     .modal-btns button {
@@ -405,7 +590,7 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <!-- Logo Profil Canada (Drapeau & Feuille d'Érable) -->
+        <!-- Logo Profil Canada -->
         <div class="brand-mark" title="Canada">
           <svg viewBox="0 0 512 512" aria-label="Logo Canada">
             <path d="M256 32l-43 81-49-18 18 99-58-24 12 43-56 19 68 58-15 39 95-12-6 131h28l-6-131 95 12-15-39 68-58-56-19 12-43-58 24 18-99-49 18z"/>
@@ -424,9 +609,9 @@
     <!-- Indicateurs Clés (KPI) -->
     <section class="kpi-grid">
       <div class="kpi-card">
-        <span>Statut du Portail</span>
-        <h2>Vérifié</h2>
-        <small>Plateforme officielle sécurisée</small>
+        <span>Total des Comptes du Système</span>
+        <h2>14 812</h2>
+        <small>Comptes actifs enregistrés</small>
       </div>
       <div class="kpi-card">
         <span>Devise Principale</span>
@@ -445,7 +630,7 @@
       <section class="card">
         <div class="card-header">
           <h3>Recherche & Liste des Comptes</h3>
-          <span class="count-pill">Répertoire Officiel</span>
+          <span class="count-pill" id="resultCount">14 812 comptes</span>
         </div>
         <input
           type="text"
@@ -467,17 +652,19 @@
           <canvas id="fundsChart"></canvas>
         </div>
         <div class="security-note">
-          <strong>Protection du Compte :</strong> Chaque titulaire doit saisir son code secret à 8 chiffres afin de consulter son solde.
+          <strong>Protection du Compte :</strong> Chaque titulaire doit saisir son code secret à 8 chiffres afin de consulter son solde, ses options de dépôt et son historique.
         </div>
       </section>
     </div>
   </main>
 
-  <!-- Fenêtre Modale de Vérification PIN -->
+  <!-- Fenêtre Modale de Vérification PIN & Détails du Compte -->
   <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal-card">
-      <h4 id="targetName">Nom du Compte</h4>
-      <p id="targetId">ID : #0000</p>
+    <div class="modal-card" id="modalCard">
+      <div class="modal-header-info">
+        <h4 id="targetName">Nom du Compte</h4>
+        <p class="sub-id" id="targetId">ID : #0000</p>
+      </div>
 
       <div id="authSection">
         <input
@@ -492,9 +679,89 @@
       </div>
 
       <div class="account-box" id="accountBox">
-        <small>SOLDE DU COMPTE</small>
-        <h2 id="targetBalance">$0.00 US</h2>
-        <span style="font-size: 0.8rem; color: #065f46;">Accès autorisé ✓</span>
+        <!-- Bannière Solde & Nombre de Transactions -->
+        <div class="balance-banner">
+          <div>
+            <small>SOLDE DISPONIBLE SUR LE COMPTE</small>
+            <h2 id="targetBalance">$0.00 US</h2>
+            <span style="font-size: 0.78rem; color: #065f46; font-weight: 600;">Accès autorisé ✓ • Fonds vérifiés</span>
+          </div>
+          <div class="tx-badge">
+            <strong id="txCountDisplay">0</strong>
+            <span>Transactions effectuées</span>
+          </div>
+        </div>
+
+        <!-- Section Dépôt avec Logos -->
+        <div class="section-box">
+          <div class="section-title">
+            <span>Dépôt — Méthodes & Cartes Acceptées</span>
+            <span style="font-size: 0.72rem; color: var(--teal);">Canaux actifs</span>
+          </div>
+          <div class="deposit-methods" id="depositMethods">
+            <!-- Wise -->
+            <div class="method-card" data-method="Transfert International Wise (Canada → Bénéficiaire)">
+              <svg width="46" height="24" viewBox="0 0 100 40" aria-label="Wise">
+                <rect width="100" height="40" rx="6" fill="#9fe870"/>
+                <path d="M22 12l8 8-8 8h11l8-8-8-8H22z" fill="#163300"/>
+                <text x="45" y="26" font-family="Arial, sans-serif" font-weight="900" font-size="16" fill="#163300">WISE</text>
+              </svg>
+              <span>Wise</span>
+            </div>
+
+            <!-- Carte Visa -->
+            <div class="method-card" data-method="Dépôt par Carte Visa Internationale">
+              <svg width="46" height="24" viewBox="0 0 100 40" aria-label="Carte Visa">
+                <rect width="100" height="40" rx="6" fill="#1a1f71"/>
+                <text x="50" y="27" text-anchor="middle" font-family="Arial, sans-serif" font-style="italic" font-weight="900" font-size="20" fill="#ffffff">VISA</text>
+                <rect x="10" y="31" width="80" height="3" fill="#f7b600"/>
+              </svg>
+              <span>Carte Visa</span>
+            </div>
+
+            <!-- Mastercard BUH -->
+            <div class="method-card" data-method="Dépôt via Mastercard BUH (Banque de l'Union Haïtienne)">
+              <svg width="46" height="24" viewBox="0 0 100 40" aria-label="Mastercard BUH">
+                <rect width="100" height="40" rx="6" fill="#1e293b"/>
+                <circle cx="34" cy="20" r="11" fill="#eb001b"/>
+                <circle cx="48" cy="20" r="11" fill="#f79e1b" fill-opacity="0.9"/>
+                <text x="78" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="11" fill="#ffffff">BUH</text>
+              </svg>
+              <span>Mastercard BUH</span>
+            </div>
+
+            <!-- Carte BNC -->
+            <div class="method-card" data-method="Dépôt via Carte BNC (Banque Nationale de Crédit)">
+              <svg width="46" height="24" viewBox="0 0 100 40" aria-label="Carte BNC">
+                <rect width="100" height="40" rx="6" fill="#004b87"/>
+                <circle cx="24" cy="20" r="9" fill="#d97706"/>
+                <text x="62" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="17" fill="#ffffff">BNC</text>
+              </svg>
+              <span>Carte BNC</span>
+            </div>
+
+            <!-- Carte de Crédit -->
+            <div class="method-card" data-method="Dépôt par Carte de Crédit Standard">
+              <svg width="46" height="24" viewBox="0 0 100 40" aria-label="Carte de crédit">
+                <rect width="100" height="40" rx="6" fill="#0f766e"/>
+                <rect x="12" y="10" width="76" height="6" fill="#042f2e"/>
+                <rect x="16" y="22" width="16" height="10" rx="2" fill="#fbbf24"/>
+                <rect x="40" y="25" width="38" height="4" rx="2" fill="#ccfbf1"/>
+              </svg>
+              <span>Carte de Crédit</span>
+            </div>
+          </div>
+          <div class="method-note" id="methodNote"></div>
+        </div>
+
+        <!-- Historique des Transactions -->
+        <div class="section-box" style="margin-bottom: 0;">
+          <div class="section-title">
+            <span>Historique des Transactions</span>
+            <span id="txSummaryLabel" style="font-size: 0.72rem; color: var(--muted);">Relevé certifié</span>
+          </div>
+          <div class="tx-list" id="txList"></div>
+        </div>
       </div>
 
       <div class="modal-btns">
@@ -505,14 +772,61 @@
   </div>
 
   <script>
-    const accounts = [
-      {
-        id: "FSC-0001",
-        name: "Alex Price Peter orphelinat",
-        pin: "22181741",
-        balance: 3713.00
-      }
-    ];
+    const TOTAL_ACCOUNTS = 14812;
+
+    // Compte principal avec historique détaillé des sponsors du Canada
+    const primaryAccount = {
+      id: "FSC-0001",
+      name: "Alex Price Peter orphelinat",
+      pin: "22181741",
+      balance: 3713.00,
+      transactions: [
+        {
+          title: "Fondation Espoir Montréal — Sponsors Canada",
+          method: "Wise • Réf #CA-88410",
+          date: "28 Nov 2026",
+          amount: 850.00
+        },
+        {
+          title: "Comité Humanitaire Toronto — Sponsors Canada",
+          method: "Carte Visa • Réf #CA-87904",
+          date: "14 Nov 2026",
+          amount: 620.00
+        },
+        {
+          title: "Association Solidarité Québec — Sponsors Canada",
+          method: "Mastercard BUH • Réf #CA-86219",
+          date: "29 Oct 2026",
+          amount: 540.00
+        },
+        {
+          title: "Groupe Parrainage Ottawa — Sponsors Canada",
+          method: "Carte BNC • Réf #CA-84552",
+          date: "11 Oct 2026",
+          amount: 480.00
+        },
+        {
+          title: "Alliance Canada-Haïti Enfance — Sponsors Canada",
+          method: "Wise • Réf #CA-82910",
+          date: "22 Sep 2026",
+          amount: 450.00
+        },
+        {
+          title: "Donateurs Unis Vancouver — Sponsors Canada",
+          method: "Carte de Crédit • Réf #CA-81037",
+          date: "05 Sep 2026",
+          amount: 423.00
+        },
+        {
+          title: "Fonds Initial d'Ouverture — Sponsors Canada",
+          method: "Wise • Réf #CA-79401",
+          date: "18 Août 2026",
+          amount: 350.00
+        }
+      ]
+    };
+
+    const accounts = [primaryAccount];
 
     const prenoms = [
       "Jean", "Marie", "Pierre", "Sophia", "Marc", "Claire", "David", "Esther",
@@ -521,7 +835,8 @@
       "Olivier", "Camille", "Thomas", "Élodie", "Alexandre", "Chloé", "Nicolas", "Amélie",
       "Julien", "Inès", "Mathieu", "Zoé", "Antoine", "Margaux", "Maxime", "Léa",
       "Sébastien", "Manon", "Vincent", "Justine", "Romain", "Océane", "Gabriel", "Audrey",
-      "Benoît", "Pauline", "Cédric", "Sabrina", "Guillaume", "Mélanie", "Fabien", "Anaïs"
+      "Benoît", "Pauline", "Cédric", "Sabrina", "Guillaume", "Mélanie", "Fabien", "Anaïs",
+      "Frédéric", "Valérie", "Christophe", "Isabelle", "Laurent", "Sylvie", "Philippe", "Nathanaël"
     ];
 
     const noms = [
@@ -531,7 +846,8 @@
       "Tremblay", "Gagnon", "Roy", "Côté", "Bouchard", "Gauthier", "Morin", "Lavoie",
       "Fortin", "Gagné", "Ouellet", "Pelletier", "Bélanger", "Lévesque", "Bergeron", "Leblanc",
       "Paquette", "Girard", "Simard", "Boucher", "Caron", "Beaulieu", "Cloutier", "Dubé",
-      "Poirier", "Fournier", "Lapointe", "Mercier", "Thibault", "Renaud", "Moreau"
+      "Poirier", "Fournier", "Lapointe", "Mercier", "Thibault", "Renaud", "Moreau", "Fontaine",
+      "Chevalier", "Lambert", "Bonnet", "Dupont", "Rousseau", "Lefèvre", "Marchand", "Garnier"
     ];
 
     const suffixes = [
@@ -539,7 +855,23 @@
       "Association Jeunesse", "Coopérative Nord", "Maison d'Accueil", ""
     ];
 
-    for (let i = 2; i <= 720; i++) {
+    const sponsorOrigins = [
+      "Sponsors Canada — Montréal",
+      "Sponsors Canada — Toronto",
+      "Sponsors Canada — Ottawa",
+      "Sponsors Canada — Québec",
+      "Sponsors Canada — Calgary"
+    ];
+
+    const paymentChannels = [
+      "Wise",
+      "Carte Visa",
+      "Mastercard BUH",
+      "Carte BNC",
+      "Carte de Crédit"
+    ];
+
+    for (let i = 2; i <= TOTAL_ACCOUNTS; i++) {
       const p = prenoms[(i * 7 + Math.floor(i / 3)) % prenoms.length];
       const n1 = noms[(i * 13 + Math.floor(i / 5)) % noms.length];
       const n2 = noms[(i * 19 + 3) % noms.length];
@@ -559,43 +891,75 @@
       const bal = ((i * 149) % 4200) + 150;
 
       accounts.push({
-        id: `FSC-${String(i).padStart(4, "0")}`,
+        id: `FSC-${String(i).padStart(5, "0")}`,
         name: fullName,
         pin: safePin,
-        balance: bal
+        balance: bal,
+        transactions: null
       });
+    }
+
+    function getAccountTransactions(acc, indexSeed) {
+      if (acc.transactions) return acc.transactions;
+      const part1 = Math.round(acc.balance * 0.55);
+      const part2 = Math.round(acc.balance * 0.30);
+      const part3 = acc.balance - part1 - part2;
+      const sp1 = sponsorOrigins[indexSeed % sponsorOrigins.length];
+      const sp2 = sponsorOrigins[(indexSeed + 2) % sponsorOrigins.length];
+      const ch1 = paymentChannels[indexSeed % paymentChannels.length];
+      const ch2 = paymentChannels[(indexSeed + 1) % paymentChannels.length];
+      const ch3 = paymentChannels[(indexSeed + 3) % paymentChannels.length];
+
+      return [
+        {
+          title: `Allocation Mensuelle — ${sp1}`,
+          method: `${ch1} • Réf #CA-${30000 + indexSeed}`,
+          date: "24 Nov 2026",
+          amount: part1
+        },
+        {
+          title: `Soutien Complémentaire — ${sp2}`,
+          method: `${ch2} • Réf #CA-${25000 + indexSeed}`,
+          date: "08 Nov 2026",
+          amount: part2
+        },
+        {
+          title: "Versement Initial — Sponsors Canada",
+          method: `${ch3} • Réf #CA-${19000 + indexSeed}`,
+          date: "15 Oct 2026",
+          amount: part3
+        }
+      ];
     }
 
     const membersContainer = document.getElementById("membersContainer");
     const searchBox = document.getElementById("searchBox");
+    const resultCount = document.getElementById("resultCount");
     const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalCard = document.getElementById("modalCard");
     const targetName = document.getElementById("targetName");
     const targetId = document.getElementById("targetId");
     const pinField = document.getElementById("pinField");
     const errText = document.getElementById("errText");
     const accountBox = document.getElementById("accountBox");
     const targetBalance = document.getElementById("targetBalance");
+    const txCountDisplay = document.getElementById("txCountDisplay");
+    const txList = document.getElementById("txList");
     const authSection = document.getElementById("authSection");
     const verifyBtn = document.getElementById("verifyBtn");
     const closeBtn = document.getElementById("closeBtn");
+    const methodNote = document.getElementById("methodNote");
 
     let activeAccount = null;
+    let currentMatches = accounts;
+    let renderedCount = 0;
+    const BATCH_SIZE = 150;
 
-    function renderList(term = "") {
-      const q = term.trim().toLowerCase();
-      const matches = accounts.filter(acc =>
-        acc.name.toLowerCase().includes(q) || acc.id.toLowerCase().includes(q)
-      );
-
-      membersContainer.innerHTML = "";
-
-      if (!matches.length) {
-        membersContainer.innerHTML = `<p style="text-align:center; color:#64748b; padding:1.5rem;">Aucun compte ne correspond à « ${term} ».</p>`;
-        return;
-      }
-
+    function appendNextBatch() {
+      const slice = currentMatches.slice(renderedCount, renderedCount + BATCH_SIZE);
       const fragment = document.createDocumentFragment();
-      matches.forEach(acc => {
+
+      slice.forEach(acc => {
         const row = document.createElement("div");
         row.className = "member-row";
         row.innerHTML = `
@@ -608,7 +972,39 @@
         row.addEventListener("click", () => openModal(acc));
         fragment.appendChild(row);
       });
+
+      const existingMoreBtn = document.getElementById("loadMoreBtn");
+      if (existingMoreBtn) existingMoreBtn.remove();
+
       membersContainer.appendChild(fragment);
+      renderedCount += slice.length;
+
+      if (renderedCount < currentMatches.length) {
+        const moreBtn = document.createElement("button");
+        moreBtn.id = "loadMoreBtn";
+        moreBtn.className = "btn-load-more";
+        moreBtn.textContent = `Afficher plus de comptes (${renderedCount.toLocaleString("fr-FR")} / ${currentMatches.length.toLocaleString("fr-FR")})`;
+        moreBtn.addEventListener("click", appendNextBatch);
+        membersContainer.appendChild(moreBtn);
+      }
+    }
+
+    function renderList(term = "") {
+      const q = term.trim().toLowerCase();
+      currentMatches = accounts.filter(acc =>
+        acc.name.toLowerCase().includes(q) || acc.id.toLowerCase().includes(q)
+      );
+
+      resultCount.textContent = `${currentMatches.length.toLocaleString("fr-FR")} compte${currentMatches.length > 1 ? "s" : ""}`;
+      membersContainer.innerHTML = "";
+      renderedCount = 0;
+
+      if (!currentMatches.length) {
+        membersContainer.innerHTML = `<p style="text-align:center; color:#64748b; padding:1.5rem;">Aucun compte ne correspond à « ${term} ».</p>`;
+        return;
+      }
+
+      appendNextBatch();
     }
 
     function openModal(acc) {
@@ -618,6 +1014,8 @@
       pinField.value = "";
       errText.style.display = "none";
       accountBox.style.display = "none";
+      methodNote.style.display = "none";
+      modalCard.classList.remove("expanded");
       authSection.style.display = "block";
       verifyBtn.style.display = "inline-block";
       modalBackdrop.classList.add("show");
@@ -630,18 +1028,59 @@
         errText.style.display = "none";
         authSection.style.display = "none";
         verifyBtn.style.display = "none";
+        modalCard.classList.add("expanded");
+
         targetBalance.textContent = `$${activeAccount.balance.toLocaleString("en-US", {
           minimumFractionDigits: 2,
           maximumFractionDigits: 2
         })} US`;
+
+        const seed = parseInt(activeAccount.id.replace(/\D/g, ""), 10) || 1;
+        const txs = getAccountTransactions(activeAccount, seed);
+        txCountDisplay.textContent = `${txs.length}`;
+
+        txList.innerHTML = "";
+        txs.forEach(tx => {
+          const item = document.createElement("div");
+          item.className = "tx-item";
+          item.innerHTML = `
+            <div class="tx-info">
+              <strong><span class="tx-tag">CANADA</span>${tx.title}</strong>
+              <small>${tx.method} • ${tx.date}</small>
+            </div>
+            <div class="tx-amount">
+              <strong>+$${tx.amount.toLocaleString("en-US", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+              })} US</strong>
+              <span>Confirmé ✓</span>
+            </div>
+          `;
+          txList.appendChild(item);
+        });
+
         accountBox.style.display = "block";
       } else {
         errText.style.display = "block";
       }
     });
 
+    pinField.addEventListener("keydown", e => {
+      if (e.key === "Enter") verifyBtn.click();
+    });
+
+    document.querySelectorAll(".method-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".method-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        methodNote.textContent = `Canal sélectionné : ${card.dataset.method} — Prêt pour réception de fonds.`;
+        methodNote.style.display = "block";
+      });
+    });
+
     closeBtn.addEventListener("click", () => {
       modalBackdrop.classList.remove("show");
+      modalCard.classList.remove("expanded");
       activeAccount = null;
     });
 
@@ -656,13 +1095,13 @@
         datasets: [
           {
             label: "Volume des Fonds ($ US)",
-            data: [18400, 22900, 21300, 28600, 33200, 38900],
+            data: [184000, 229000, 213000, 286000, 332000, 389000],
             backgroundColor: "#0ea5a4",
             borderRadius: 8
           },
           {
-            label: "Indice de Répartition",
-            data: [52, 56, 59, 64, 68, 72],
+            label: "Dépôts Sponsors Canada ($ US)",
+            data: [142000, 178000, 169000, 234000, 279000, 341000],
             backgroundColor: "#0a192f",
             borderRadius: 8
           }
