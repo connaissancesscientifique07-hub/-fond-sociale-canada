@@ -44,9 +44,20 @@ header{background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#f
 .tab-btn.active-deposit{background:#0f766e;border-color:#0f766e;color:#fff}.tab-btn.active-withdraw{background:#b91c1c;border-color:#b91c1c;color:#fff}
 .section-box{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:1.1rem}
 .section-title{font-size:.86rem;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:.75rem;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
-.methods-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:.6rem}
-.method-card{background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:.65rem .45rem;display:flex;flex-direction:column;align-items:center;gap:.4rem;cursor:pointer;text-align:center;color:var(--navy);font-size:.78rem;font-weight:700}
-.method-card.active{border-color:var(--teal);background:#f0fdfa}.withdraw-method-card.active{border-color:#dc2626;background:#fef2f2}
+.methods-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:.65rem}
+.method-card{background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:.75rem .55rem;display:flex;flex-direction:column;align-items:center;gap:.45rem;cursor:pointer;text-align:center;color:var(--navy);font-size:.78rem;font-weight:700;transition:.15s}
+.method-card:hover{border-color:#94a3b8;transform:translateY(-1px)}
+.method-card.active{border-color:var(--teal);background:#f0fdfa;box-shadow:0 0 0 3px #14b8a626}
+.withdraw-method-card.active{border-color:#dc2626;background:#fef2f2;box-shadow:0 0 0 3px #dc262626}
+.method-logo{height:28px;min-width:54px;padding:0 .5rem;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:.78rem;letter-spacing:.4px;color:#fff;box-shadow:inset 0 -1px 0 #0002}
+.logo-natcash{background:linear-gradient(135deg,#0066b3,#00a859)}
+.logo-moncash{background:linear-gradient(135deg,#d80621,#990014)}
+.logo-wise{background:#9fe870;color:#163300}
+.logo-paypal{background:linear-gradient(135deg,#003087,#0079c1)}
+.logo-visa{background:linear-gradient(135deg,#1a1f71,#2b3896);font-style:italic;letter-spacing:1px}
+.logo-buh{background:linear-gradient(135deg,#0f172a,#1e3a8a)}
+.logo-bnc{background:linear-gradient(135deg,#047857,#065f46)}
+.logo-card{background:linear-gradient(135deg,#334155,#0f172a)}
 .method-note,.feedback{margin-top:.65rem;font-size:.8rem;font-weight:600;padding:.55rem .75rem;border-radius:8px;display:none}
 .method-note{color:#0f766e;background:#ccfbf1}.feedback.error{display:block;background:#fee2e2;color:#b91c1c}.feedback.success{display:block;background:#dcfce7;color:#166534}
 .amount-input,.dest-input{width:100%;padding:.72rem .9rem;border:1.5px solid #cbd5e1;border-radius:10px;font-size:.92rem;margin:.35rem 0}
@@ -124,8 +135,20 @@ function openModal(acc){activeAccount=acc;selectedWithdrawMethod=null;selectedDe
 verifyBtn.addEventListener("click",()=>{if(!activeAccount)return;if(pinField.value.trim()===activeAccount.pin){errText.style.display="none";authSection.style.display="none";verifyBtn.style.display="none";modalCard.classList.add("expanded");renderAccountView(activeAccount);accountBox.style.display="block";}else{errText.style.display="block";}});
 pinField.addEventListener("keydown",e=>{if(e.key==="Enter")verifyBtn.click();});
 tabDepositBtn.addEventListener("click",()=>switchTab("deposit"));tabWithdrawBtn.addEventListener("click",()=>switchTab("withdraw"));
-const depositNames=["Wise","Carte Visa","Mastercard BUH","Carte BNC","Carte de crédit"],withdrawNames=["MonCash","NatCash","Wise","PayPal","Carte Visa","Carte BUH","Carte BNC","Carte de crédit"];
-function addMethods(containerId,names,kind){const root=$(containerId);names.forEach(name=>{const b=document.createElement("button");b.type="button";b.className="method-card"+(kind==="deposit"?"":" withdraw-method-card");b.textContent=name;b.addEventListener("click",()=>{root.querySelectorAll(".method-card").forEach(x=>x.classList.remove("active"));b.classList.add("active");if(kind==="deposit"){selectedDepositMethod=name;methodNote.textContent="Méthode sélectionnée : "+name;methodNote.style.display="block";}else{selectedWithdrawMethod=name;withdrawFeedback.className="feedback";withdrawFeedback.style.display="none";}});root.append(b);});}
+const methodLogos={
+"NatCash":{badge:"NC",cls:"logo-natcash"},
+"MonCash":{badge:"MC",cls:"logo-moncash"},
+"Wise":{badge:"WISE",cls:"logo-wise"},
+"PayPal":{badge:"PP",cls:"logo-paypal"},
+"Carte Visa":{badge:"VISA",cls:"logo-visa"},
+"Mastercard BUH":{badge:"BUH",cls:"logo-buh"},
+"Carte BUH":{badge:"BUH",cls:"logo-buh"},
+"Carte BNC":{badge:"BNC",cls:"logo-bnc"},
+"Carte de crédit":{badge:"CARD",cls:"logo-card"}
+};
+const depositNames=["Wise","Carte Visa","Mastercard BUH","Carte BNC","Carte de crédit"],withdrawNames=["NatCash","MonCash","Wise","PayPal","Carte Visa","Carte BUH","Carte BNC","Carte de crédit"];
+function createLogoEl(name){const info=methodLogos[name]||{badge:name.slice(0,3).toUpperCase(),cls:"logo-card"};const logo=document.createElement("span");logo.className="method-logo "+info.cls;logo.textContent=info.badge;return logo;}
+function addMethods(containerId,names,kind){const root=$(containerId);names.forEach(name=>{const b=document.createElement("button");b.type="button";b.className="method-card"+(kind==="deposit"?"":" withdraw-method-card");const logo=createLogoEl(name);const label=document.createElement("span");label.textContent=name;b.append(logo,label);b.addEventListener("click",()=>{root.querySelectorAll(".method-card").forEach(x=>x.classList.remove("active"));b.classList.add("active");if(kind==="deposit"){selectedDepositMethod=name;methodNote.textContent="Méthode sélectionnée : "+name;methodNote.style.display="block";}else{selectedWithdrawMethod=name;withdrawFeedback.className="feedback";withdrawFeedback.style.display="none";}});root.append(b);});}
 addMethods("depositMethods",depositNames,"deposit");addMethods("withdrawMethods",withdrawNames,"withdraw");
 $("simulateDeposit").addEventListener("click",()=>{if(!activeAccount)return;if(!selectedDepositMethod){methodNote.textContent="Choisissez une méthode de dépôt.";methodNote.style.display="block";return;}activeAccount.balance=Number((activeAccount.balance+25).toFixed(2));ensureTransactions(activeAccount,1).unshift({type:"depot",title:"Dépôt de 25 $",method:selectedDepositMethod,date:new Date().toLocaleDateString("fr-FR"),amount:25});renderAccountView(activeAccount);methodNote.textContent="Dépôt de 25 $ ajouté.";});
 confirmWithdrawBtn.addEventListener("click",()=>{if(!activeAccount)return;const amount=Number(withdrawAmountInput.value);if(!selectedWithdrawMethod){withdrawFeedback.textContent="Choisissez une méthode de retrait.";withdrawFeedback.className="feedback error";withdrawFeedback.style.display="block";return;}if(!Number.isFinite(amount)||amount<=0){withdrawFeedback.textContent="Entrez un montant valide supérieur à 0.";withdrawFeedback.className="feedback error";withdrawFeedback.style.display="block";return;}if(amount>activeAccount.balance){withdrawFeedback.textContent="Solde insuffisant : "+formatUSD(activeAccount.balance);withdrawFeedback.className="feedback error";withdrawFeedback.style.display="block";return;}activeAccount.balance=Number((activeAccount.balance-amount).toFixed(2));ensureTransactions(activeAccount,1).unshift({type:"retrait",title:"Retrait",method:selectedWithdrawMethod,date:new Date().toLocaleDateString("fr-FR"),amount});withdrawAmountInput.value="";withdrawFeedback.textContent="Retrait effectué avec succès.";withdrawFeedback.className="feedback success";withdrawFeedback.style.display="block";renderAccountView(activeAccount);});
